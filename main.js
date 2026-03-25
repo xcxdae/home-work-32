@@ -1,4 +1,4 @@
-const API_KEY = "7da6b770"; // Отримайте API ключ на https://www.omdbapi.com/ та замініть цей рядок
+const API_KEY = "http://www.omdbapi.com/?i=tt3896198&apikey=7da6b770"; // Отримайте API ключ на https://www.omdbapi.com/ та замініть цей рядок
 
 const app = document.getElementById("app");
 
@@ -81,16 +81,27 @@ async function fetchMovies(query) {
     results.innerHTML = "";
     return;
   }
+
+  if (!API_KEY || API_KEY === "YOUR_API_KEY") {
+    results.innerHTML =
+      "<p>Вкажіть дійсний API ключ в main.js (const API_KEY = 'ваш_ключ').</p>";
+    return;
+  }
+
   try {
     const response = await fetch(
-      `http://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(query)}`,
+      `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(query)}`,
     );
     const data = await response.json();
+
+    if (data.Response === "False") {
+      throw new Error(data.Error || "Не вдалося отримати результати.");
+    }
+
     displayMovies(data.Search || []);
   } catch (error) {
     console.error("Помилка при завантаженні фільмів:", error);
-    results.innerHTML =
-      "<p>Помилка при завантаженні даних. Перевірте з'єднання з інтернетом та API ключ.</p>";
+    results.innerHTML = `<p>Помилка при завантаженні даних: ${error.message}. Перевірте з'єднання з інтернетом та API ключ.</p>`;
   }
 }
 
