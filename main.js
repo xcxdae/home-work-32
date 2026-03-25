@@ -1,4 +1,4 @@
-const API_KEY = "http://www.omdbapi.com/?i=tt3896198&apikey=7da6b770"; // Отримайте API ключ на https://www.omdbapi.com/ та замініть цей рядок
+const API_KEY = "7da6b770"; // Отримайте API ключ на https://www.omdbapi.com/ та замініть цей рядок
 
 const app = document.getElementById("app");
 
